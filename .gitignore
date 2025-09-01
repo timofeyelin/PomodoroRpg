@@ -1,0 +1,51 @@
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Tt]est[Rr]esults/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Ll]og/
+
+# VS/IDE
+.vs/
+.vscode/
+.idea/
+_ReSharper*/
+*.DotSettings.user
+*.ncrunch*
+*.code-workspace
+
+# Coverage, profiling
+*.coverage
+*.coveragexml
+
+# Publish/dist
+publish/
+dist/
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# Packages (if ever restored locally)
+packages/
+
+# EF Core local databases (опционально для локалки)
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets & local overrides (оставь appsettings.json в репо)
+appsettings.Development.json

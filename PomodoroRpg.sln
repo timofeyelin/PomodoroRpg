@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36221.1 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PomodoroRpg.Api", "PomodoroRpg.Api\PomodoroRpg.Api.csproj", "{8E6D99CC-4D47-4549-8D4C-4A01F1AAC064}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PomodoroRpg.Domain", "PomodoroRpg.Domain\PomodoroRpg.Domain.csproj", "{04CFB2DB-E08B-4303-8D2F-69DC52FC99DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PomodoroRpg.Infrastructure", "PomodoroRpg.Infrastructure\PomodoroRpg.Infrastructure.csproj", "{B7F8D19E-1D2A-41F4-86DC-AC137611A1CE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PomodoroRpg.Application", "PomodoroRpg.Application\PomodoroRpg.Application.csproj", "{5C836523-BBE6-4CA7-8CA9-B2811FF30DA7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8E6D99CC-4D47-4549-8D4C-4A01F1AAC064}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8E6D99CC-4D47-4549-8D4C-4A01F1AAC064}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8E6D99CC-4D47-4549-8D4C-4A01F1AAC064}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8E6D99CC-4D47-4549-8D4C-4A01F1AAC064}.Release|Any CPU.Build.0 = Release|Any CPU
+		{04CFB2DB-E08B-4303-8D2F-69DC52FC99DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{04CFB2DB-E08B-4303-8D2F-69DC52FC99DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{04CFB2DB-E08B-4303-8D2F-69DC52FC99DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{04CFB2DB-E08B-4303-8D2F-69DC52FC99DC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B7F8D19E-1D2A-41F4-86DC-AC137611A1CE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7F8D19E-1D2A-41F4-86DC-AC137611A1CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7F8D19E-1D2A-41F4-86DC-AC137611A1CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7F8D19E-1D2A-41F4-86DC-AC137611A1CE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5C836523-BBE6-4CA7-8CA9-B2811FF30DA7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5C836523-BBE6-4CA7-8CA9-B2811FF30DA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5C836523-BBE6-4CA7-8CA9-B2811FF30DA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5C836523-BBE6-4CA7-8CA9-B2811FF30DA7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {ACB74283-116B-4D5F-9DBB-A45047D0B355}
+	EndGlobalSection
+EndGlobal
