@@ -7,6 +7,7 @@ using PomodoroRpg.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+const string CorsPolicy = "Front";
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -18,6 +19,15 @@ builder.Services.AddScoped<GuestProfileMiddleware>();
 builder.Services.AddScoped<ICurrentProfile, CurrentProfile>();
 builder.Services.AddScoped<IProfilesHandler, ProfilesHandler>();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(CorsPolicy, b =>
+    b.WithOrigins("http://localhost:5173/", "https://localhost:5173/")
+    .AllowAnyHeader()
+    .AllowAnyMethod()
+    .AllowCredentials()
+    );
+});
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddDbContext<AppDbContext>(options=>
 options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -63,7 +73,13 @@ app.UseExceptionHandler(errorApp =>
     });
 });
 app.UseAuthorization();
+
+
+
+
+
 app.UseRouting();
+app.UseCors(CorsPolicy);
 app.UseMiddleware<GuestProfileMiddleware>();
 app.MapControllers();
 
