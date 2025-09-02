@@ -9,6 +9,7 @@ namespace PomodoroRpg.Infrastructure.Data
     {
         public DbSet<Session> Sessions { get; set; }
         public DbSet<Goal> Goals {  get; set; }
+        public DbSet<Profile> Profiles { get; set; }
         public AppDbContext(DbContextOptions options) : base(options)
         {
         }

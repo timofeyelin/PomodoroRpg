@@ -4,11 +4,12 @@ namespace PomodoroRpg.Domain.Models
 {
     public class Goal
     {
-        public int Id { get; set; }
-        public string Title { get; set; } = string.Empty;
-        public string Description { get; set; } = string.Empty ;
-        public TimeSpan TargetDuration { get; set; }
-        public DifficultiesTypes Difficulty { get; set; }
+        public int Id { get;private set; }
+        public string Title { get;private set; } = string.Empty;
+        public string Description { get;private set; } = string.Empty ;
+        public TimeSpan TargetDuration { get;private set; }
+        public DifficultiesTypes Difficulty { get;private set; }
+
         public Goal(string title, string? description, TimeSpan targetDuration, DifficultiesTypes difficulty) {
             Title = title;
             Description = description ?? string.Empty;

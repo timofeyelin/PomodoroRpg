@@ -12,41 +12,53 @@ namespace PomodoroRpg.Api.Controllers
     {
         private readonly ISessionsHandler _sessionsHandler;
         private readonly IGoalsHandler _goalsHandler;
-        public DataController(ISessionsHandler sessionsHandler,IGoalsHandler goalsHandler)
+        private readonly IProfilesHandler _profilesHandler;
+        public DataController(ISessionsHandler sessionsHandler,IGoalsHandler goalsHandler,IProfilesHandler profilesHandler)
         {
             _sessionsHandler = sessionsHandler;
             _goalsHandler = goalsHandler;
+            _profilesHandler = profilesHandler;
         }
         [HttpPost("sessions/create")]
-        public async Task<IActionResult> CreateSession(CancellationToken ct, TimeSpan durationMinutes, int goalId)
+        public async Task<ActionResult<object>> CreateSession(CancellationToken ct, int durationMinutes, int goalId)
         {
-            await _sessionsHandler.CreateSession(ct,durationMinutes,goalId);
-            return Ok();
+            var id = await _sessionsHandler.CreateSessionAsync(ct,durationMinutes,goalId);
+            return CreatedAtAction(nameof(GetGoalById), new { id }, new { id });
         }
         [HttpGet("session/{id:int}/get")]
         public async Task<Session?> GetSessionById(CancellationToken ct,int id)
         {
-            return await _sessionsHandler.GetSessionById(ct, id);
+            return await _sessionsHandler.GetSessionByIdAsync(ct, id);
             
         }
         [HttpPost("goals/create")]
         public async Task<ActionResult<object>> CreateGoal([FromBody] CreateGoalRequest req,CancellationToken ct)
         {
-            var id = await _goalsHandler.CreateGoal(req.Title, req.Description, req.TargetDuration, req.Difficulty, ct);
+            var id = await _goalsHandler.CreateGoalAsync(req.Title, req.Description, req.TargetDuration, req.Difficulty, ct);
             return CreatedAtAction(nameof(GetGoalById), new { id }, new { id });
         }
         [HttpGet("goals/{id:int}/get")]
         public async Task<Goal?> GetGoalById(CancellationToken ct, int id)
         {
-            return await _goalsHandler.GetGoalById(ct, id);
+            return await _goalsHandler.GetGoalByIdAsync(ct, id);
 
         }
         [HttpPost("sessions/{id:int}/complete")]
         public async Task<ActionResult> CompleteSession(CancellationToken ct, int id)
         {
-            await _sessionsHandler.CompleteSession(ct, id);
+            await _sessionsHandler.CompleteSessionAsync(ct, id);
             return NoContent();
         }
-
+        [HttpPost("sessions/{id:int}/abort")]
+        public async Task<ActionResult> AbortSession(CancellationToken ct, int id)
+        {
+            await _sessionsHandler.AbortSessionAsync(ct, id);
+            return NoContent();
+        }
+        [HttpGet("profiles/current/get")]
+        public async Task<Profile?> GetCurrentProfile(CancellationToken ct)
+        {
+            return await _profilesHandler.GetProfileAsync(ct);
+        }
     }
 }

@@ -7,23 +7,23 @@ namespace PomodoroRpg.Application.Services
 {
     public class GoalsHandler : IGoalsHandler
     {
-        private readonly IAppDbContext _context;
-        public GoalsHandler(IAppDbContext context)
+        private readonly IAppDbContext _db;
+        public GoalsHandler(IAppDbContext db)
         {
-            _context=context;
+            _db=db;
         }
 
 
-        public async Task<int> CreateGoal(string title, string? desc, TimeSpan targetDuration, DifficultiesTypes difficulty, CancellationToken ct)
+        public async Task<int> CreateGoalAsync(string title, string? desc, TimeSpan targetDuration, DifficultiesTypes difficulty, CancellationToken ct)
         {
             var goal = new Goal(title, desc, targetDuration, difficulty);
-            await _context.Goals.AddAsync(goal,ct);
-            await _context.SaveChangesAsync(ct);
+            await _db.Goals.AddAsync(goal,ct);
+            await _db.SaveChangesAsync(ct);
             return goal.Id;
         }
-        public async Task<Goal?> GetGoalById(CancellationToken ct, int id)
+        public async Task<Goal?> GetGoalByIdAsync(CancellationToken ct, int id)
         {
-            return await _context.Goals.FirstOrDefaultAsync(r => r.Id == id);
+            return await _db.Goals.FirstOrDefaultAsync(r => r.Id == id);
         }
     }
 }
