@@ -1,51 +1,48 @@
-# User-specific files
+# ===== OS junk =====
+.DS_Store
+Thumbs.db
+
+# ===== Visual Studio / .NET =====
+.vs/
+*.user
 *.rsuser
 *.suo
-*.user
 *.userosscache
 *.sln.docstates
-
-# Build results
 [Bb]in/
 [Oo]bj/
 [Ll]og/
-[Ll]ogs/
-[Tt]est[Rr]esults/
 [Dd]ebug/
 [Rr]elease/
-x64/
-x86/
-[Aa][Rr][Mm]/
-[Ll]og/
-
-# VS/IDE
-.vs/
-.vscode/
+[Tt]est[Rr]esult*/
 .idea/
-_ReSharper*/
-*.DotSettings.user
-*.ncrunch*
-*.code-workspace
 
-# Coverage, profiling
-*.coverage
-*.coveragexml
+# NuGet
+*.nupkg
+# Local secrets
+secrets.json
 
-# Publish/dist
-publish/
+# ===== Node / React / Vite =====
+node_modules/
 dist/
+dist-ssr/
+.vite/
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# OS junk
-Thumbs.db
-.DS_Store
+# Env-файлы 
+.env
+.env.local
+.env.*.local
 
-# Packages (if ever restored locally)
-packages/
+# Tooling caches
+.eslintcache
+.stylelintcache
 
-# EF Core local databases (опционально для локалки)
-*.db
-*.sqlite
-*.sqlite3
-
-# Secrets & local overrides (оставь appsettings.json в репо)
-appsettings.Development.json
+# ===== Misc =====
+*.swp
+*.tmp
