@@ -22,7 +22,7 @@ builder.Services.AddScoped<IProfilesHandler, ProfilesHandler>();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(CorsPolicy, b =>
-    b.WithOrigins("http://localhost:5173/", "https://localhost:5173/")
+    b.WithOrigins("http://localhost:5173", "https://localhost:5173")
     .AllowAnyHeader()
     .AllowAnyMethod()
     .AllowCredentials()

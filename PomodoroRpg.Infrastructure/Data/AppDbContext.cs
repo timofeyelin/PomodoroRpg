@@ -30,6 +30,8 @@ namespace PomodoroRpg.Infrastructure.Data
                  .HasForeignKey(s => s.GoalId)
                  .OnDelete(DeleteBehavior.Cascade);
             });
+           
+    
         }
 
         
